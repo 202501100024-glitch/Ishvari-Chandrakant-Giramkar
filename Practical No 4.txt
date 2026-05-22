@@ -1,0 +1,53 @@
+Practical No 4:
+
+(Pandas)
+
+import pandas as pd
+
+# Sample dataset
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr"],
+    "Product": ["A", "B", "A", "C"],
+    "Sales": [200, 300, 250, 400],
+    "City": ["X", "Y", "X", "Z"]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+
+
+1. CSV File Read + DataFrame Basic Operations
+
+import pandas as pd
+
+# CSV file read (अगर file हो तो)
+# df = pd.read_csv("sales.csv")
+
+# Sample Data
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr", "May"],
+    "Product": ["A", "B", "A", "C", "B"],
+    "Sales": [200, 300, 250, 400, 350],
+    "City": ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai"]
+}
+
+df = pd.DataFrame(data)
+
+print("DataFrame:\n", df)
+print("\nInfo:\n")
+print(df.info())
+print("\nDescription:\n", df.describe())
+
+
+2.Handling Missing Values
+import numpy as np
+
+df.loc[2, "Sales"] = np.nan  # create missing value
+
+print("Before Fill:\n", df)
+
+# Fill missing value
+df["Sales"].fillna(df["Sales"].mean(), inplace=True)
+
+print("After Fill:\n", df)

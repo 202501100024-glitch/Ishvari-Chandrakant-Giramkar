@@ -1,0 +1,80 @@
+Practical No 2:
+
+1. List Operations
+
+# List operations
+lst = [10, 20, 30, 40, 50]
+
+print("Original List:", lst)
+
+# Add element
+lst.append(60)
+print("After Append:", lst)
+
+# Insert element
+lst.insert(2, 25)
+print("After Insert:", lst)
+
+# Remove element
+lst.remove(30)
+print("After Remove:", lst)
+
+# Sort list
+lst.sort()
+print("Sorted List:", lst)
+
+# Reverse list
+lst.reverse()
+print("Reversed List:", lst)
+
+2. Dictionary Operations
+
+student = {
+    "name": "John",
+    "age": 20,
+    "course": "CS"
+}
+
+# Add item
+student["marks"] = 85
+
+# Update item
+student["age"] = 21
+
+# Remove item
+student.pop("course")
+
+print("Dictionary:", student)
+
+# Iterate
+for key, value in student.items():
+    print(key, ":", value)
+
+3. Linear Search (Find Position)
+
+lst = [5, 10, 15, 20, 25]
+
+key = int(input("Enter number to search: "))
+
+found = False
+for i in range(len(lst)):
+    if lst[i] == key:
+        print("Found at position:", i + 1)
+        found = True
+        break
+
+if not found:
+    print("Element not found")team = {
+    "Player1": "Batsman",
+    "Player2": "Bowler",
+    "Player3": "All-rounder",
+    "Player4": "Wicketkeeper"
+}
+
+captain = list(team.keys())[0]  # first player as captain
+print("Team:", team)
+print("Captain:", captain)
+
+
+4. Cricket Team Captain (Dictionary)
+

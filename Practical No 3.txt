@@ -1,0 +1,70 @@
+Practical No 3:
+
+(NumPy)
+
+
+import numpy as np
+
+# Create array
+arr = np.array([1, 2, 3, 4])
+print("Array:", arr)
+
+# Matrix operations
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+print("Addition:\n", a + b)
+print("Multiplication:\n", a * b)
+
+# Stacking
+print("Horizontal Stack:\n", np.hstack((a, b)))
+print("Vertical Stack:\n", np.vstack((a, b)))
+
+# Sequence
+print("Arange:", np.arange(0, 10, 2))
+
+# Statistics
+print("Mean:", np.mean(arr))
+print("Sum:", np.sum(arr))
+
+# Sorting
+print("Sorted:", np.sort(arr))
+
+# Broadcasting
+print("Add 5:", arr + 5)
+
+
+2. Matrix Operations
+
+import numpy as np
+
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+
+print("Matrix A:\n", A)
+print("Matrix B:\n", B)
+
+# Addition
+print("Addition:\n", A + B)
+
+# Matrix Multiplication
+print("Dot Product:\n", np.dot(A, B))
+
+# Transpose
+print("Transpose of A:\n", A.T)
+
+# Determinant
+print("Determinant of A:", np.linalg.det(A))
+
+# Inverse
+print("Inverse of A:\n", np.linalg.inv(A))
+
+3. Horizontal & Vertical Stacking
+
+import numpy as np
+
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+print("Horizontal Stack:", np.hstack((a, b)))
+print("Vertical Stack:\n", np.vstack((a, b)))

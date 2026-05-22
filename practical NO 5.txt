@@ -1,0 +1,109 @@
+practical NO 5 
+
+1. Basic Graphs for Sales Dataset (Matplotlib)
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample sales data
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr", "May"],
+    "Sales": [200, 300, 250, 400, 350]
+}
+
+df = pd.DataFrame(data)
+
+# Line Graph
+plt.plot(df["Month"], df["Sales"], marker='o')
+plt.title("Monthly Sales - Line Graph")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.grid()
+plt.show()
+
+# Bar Graph
+plt.bar(df["Month"], df["Sales"], color='green')
+plt.title("Monthly Sales - Bar Graph")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.show()
+
+# Pie Chart
+plt.pie(df["Sales"], labels=df["Month"], autopct='%1.1f%%')
+plt.title("Sales Distribution")
+plt.show()
+
+# Histogram
+plt.hist(df["Sales"], bins=5, color='orange')
+plt.title("Sales Histogram")
+plt.xlabel("Sales")
+plt.ylabel("Frequency")
+plt.show()
+
+# Scatter Plot
+plt.scatter(df["Month"], df["Sales"], color='red')
+plt.title("Sales Scatter Plot")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.show()
+
+2. Titanic Dataset Analysis + 5 Graphs
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load dataset
+df = sns.load_dataset("titanic")
+
+print(df.head())
+
+# Grain 1: Survival Count
+df["survived"].value_counts().plot(kind='bar')
+plt.title("Survival Count")
+plt.xlabel("Survived (0=No, 1=Yes)")
+plt.ylabel("Count")
+plt.show()
+
+# Grain 2: Gender vs Survival
+sns.countplot(x="sex", hue="survived", data=df)
+plt.title("Gender vs Survival")
+plt.show()
+
+# Grain 3: Passenger Class Distribution
+df["pclass"].value_counts().plot(kind='pie', autopct='%1.1f%%')
+plt.title("Passenger Class Distribution")
+plt.show()
+
+# Grain 4: Age Distribution
+plt.hist(df["age"].dropna(), bins=20)
+plt.title("Age Distribution")
+plt.xlabel("Age")
+plt.ylabel("Count")
+plt.show()
+
+# Grain 5: Fare vs Age (Scatter)
+plt.scatter(df["age"], df["fare"])
+plt.title("Fare vs Age")
+plt.xlabel("Age")
+plt.ylabel("Fare")
+plt.show()
+
+
+3. Advanced Graphs
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.widgets import SpanSelector
+
+x = np.linspace(0, 10, 100)
+y = np.sin(x)
+
+fig, ax = plt.subplots()
+ax.plot(x, y)
+
+def onselect(xmin, xmax):
+    print("Selected range:", xmin, xmax)
+
+span = SpanSelector(ax, onselect, 'horizontal', useblit=True)
+plt.title("Span Selector Example")
+plt.show()
